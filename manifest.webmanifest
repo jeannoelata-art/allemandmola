@@ -1,0 +1,13 @@
+﻿{
+  "name": "Mon cours d'allemand A1-B2",
+  "short_name": "Allemand",
+  "description": "Cours d'allemand pour francophones, 1h par jour, de zéro au Goethe B2.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#1a3a5c",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,111 +1,253 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deutsch A1 – de zéro à A1</title>
-<style>
-:root{--bg:#eef2f7;--card:#fff;--tx:#0f1b2d;--mu:#5b6b82;--bd:#d5dde8;--pri:#0f1b2d;--pt:#fff;--hl:#ffc400;--ok:#137a4b;--okb:#e2f4ea;--ko:#c0283a;--kob:#fbe6e9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1320;--card:#16202f;--tx:#e8edf5;--mu:#93a3ba;--bd:#27344a;--pri:#ffc400;--pt:#0f1b2d;--ok:#4cc38a;--okb:#12382a;--ko:#ff7b8a;--kob:#3d1a22;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1320;--card:#16202f;--tx:#e8edf5;--mu:#93a3ba;--bd:#27344a;--pri:#ffc400;--pt:#0f1b2d;--ok:#4cc38a;--okb:#12382a;--ko:#ff7b8a;--kob:#3d1a22;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:560px;margin:0 auto;padding:16px 14px 40px}
-h1{font-size:34px;line-height:1.1;margin:8px 0 4px;letter-spacing:-.02em}h2{font-size:22px;margin:8px 0 12px}
-.mu{color:var(--mu)}small{font-size:12px}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
-.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
-.row .gr{flex:1}.em{font-size:26px;width:34px;text-align:center}
-.bar{height:6px;background:var(--bd);border-radius:3px;margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--hl)}
-.back{padding:6px 0;color:var(--mu)}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}
-.tabs button{flex:1;min-width:64px;padding:8px 4px;border-radius:10px;border:1px solid var(--bd);background:var(--card);display:flex;flex-direction:column;align-items:center}
-.tabs button.on{border-color:var(--tx);box-shadow:inset 0 -3px 0 var(--hl)}
-.note{border-left:4px solid var(--hl)}
-.de{font-size:28px;font-weight:800;line-height:1.2;margin:8px 0;background:linear-gradient(transparent 62%,var(--hl) 62%);display:inline}
-.opt{display:block;width:100%;text-align:left}
-.opt.good,.fb.good{background:var(--okb);border-color:var(--ok)}.opt.bad,.fb.bad{background:var(--kob);border-color:var(--ko)}
-.fb{padding:12px;border:1px solid;border-radius:12px;margin:10px 0}
-.pri,.big{display:block;width:100%;background:var(--pri);color:var(--pt);padding:14px;border-radius:12px;font-weight:700;margin:10px 0}
-.sm{display:block;width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);margin:8px 0}
-input{width:100%;font:inherit;font-size:20px;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);margin:8px 0}
-.keys{display:flex;gap:8px}.keys button{flex:1;padding:10px;font-size:20px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
-</style></head><body><div id="app"></div>
-<script>
-const U=[
-{t:"Salutations",e:"👋",n:"Tous les noms allemands prennent une majuscule. Le « ß » se dit « ss ». « ei » se dit « aï », « ie » se dit « i », « ch » est un souffle de gorge. Pour dire bonjour : « Guten Morgen » le matin, « Guten Tag » dans la journée.",w:[["Hallo","Salut / Bonjour (familier)"],["Guten Morgen","Bonjour (le matin)"],["Guten Tag","Bonjour (la journée)"],["Guten Abend","Bonsoir"],["Gute Nacht","Bonne nuit"],["Auf Wiedersehen","Au revoir"],["Tschüss","Salut (pour partir)"],["Danke","Merci"],["Bitte","S’il vous plaît / De rien"],["Entschuldigung","Excusez-moi"],["Ja","Oui"],["Nein","Non"]]},
-{t:"Se présenter",e:"🙋",n:"Le verbe est toujours en 2e position : « Ich komme aus Kamerun ». Terminaisons : ich -e, du -st, er/sie -t, wir -en, Sie -en. « Sie » (avec majuscule) = vous de politesse, « du » = tu.",w:[["Ich heiße Paul.","Je m’appelle Paul."],["Wie heißen Sie?","Comment vous appelez-vous ?"],["Ich komme aus Kamerun.","Je viens du Cameroun."],["Woher kommen Sie?","D’où venez-vous ?"],["Ich wohne in Douala.","J’habite à Douala."],["Ich bin 25 Jahre alt.","J’ai 25 ans."],["Wie geht es Ihnen?","Comment allez-vous ?"],["Es geht mir gut.","Je vais bien."],["Ich spreche Französisch.","Je parle français."],["Freut mich.","Enchanté."]]},
-{t:"Les nombres",e:"🔢",n:"« z » se dit « ts » : zwei = tsvaï. « sechs » = zèks. À partir de 21, on dit l’unité d’abord : 21 = einundzwanzig (un-et-vingt). Apprenez 1 à 10, puis 20 et 100.",w:[["eins","un (1)"],["zwei","deux (2)"],["drei","trois (3)"],["vier","quatre (4)"],["fünf","cinq (5)"],["sechs","six (6)"],["sieben","sept (7)"],["acht","huit (8)"],["neun","neuf (9)"],["zehn","dix (10)"],["zwanzig","vingt (20)"],["hundert","cent (100)"]]},
-{t:"Jours et heure",e:"📅",n:"Tous les jours sont masculins : « der Montag ». « am Montag » = lundi (le lundi). Pour l’heure : « Wie spät ist es? » puis « Es ist drei Uhr » (il est 3 heures).",w:[["Montag","lundi"],["Dienstag","mardi"],["Mittwoch","mercredi"],["Donnerstag","jeudi"],["Freitag","vendredi"],["Samstag","samedi"],["Sonntag","dimanche"],["heute","aujourd’hui"],["morgen","demain"],["Wie spät ist es?","Quelle heure est-il ?"]]},
-{t:"Famille et métier",e:"👪",n:"Trois genres : der (masculin), die (féminin), das (neutre). Apprenez toujours le nom avec son article. Au pluriel, l’article est toujours « die ».",w:[["die Mutter","la mère"],["der Vater","le père"],["der Bruder","le frère"],["die Schwester","la sœur"],["das Kind","l’enfant"],["der Freund","l’ami"],["die Freundin","l’amie"],["der Lehrer","l’enseignant"],["Ich bin Techniker.","Je suis technicien."],["Ich arbeite in einer Firma.","Je travaille dans une entreprise."]]},
-{t:"Achats et nourriture",e:"🛒",n:"« Ich möchte… » = je voudrais (poli). Négation : « kein/keine » nie un nom (Ich habe kein Brot), « nicht » nie le reste (Ich komme nicht).",w:[["das Brot","le pain"],["das Wasser","l’eau"],["der Reis","le riz"],["der Fisch","le poisson"],["das Fleisch","la viande"],["Ich möchte Wasser.","Je voudrais de l’eau."],["Was kostet das?","Combien ça coûte ?"],["Das ist teuer.","C’est cher."],["Das ist billig.","C’est bon marché."],["Ich nehme das.","Je prends ça."]]},
-{t:"Lieux et directions",e:"📍",n:"« Wo ist… ? » = où est… ? On répond avec « links », « rechts », « geradeaus ». « der Bahnhof » = la gare (le bâtiment des trains).",w:[["Wo ist der Bahnhof?","Où est la gare ?"],["links","à gauche"],["rechts","à droite"],["geradeaus","tout droit"],["die Straße","la rue"],["der Flughafen","l’aéroport"],["die Schule","l’école"],["das Krankenhaus","l’hôpital"],["die Bank","la banque"],["Ich suche die Post.","Je cherche la poste."]]},
-{t:"Verbes utiles",e:"💬",n:"Avec « können » (pouvoir), « müssen » (devoir), « wollen » (vouloir), le 2e verbe va à la fin : « Ich kann Deutsch sprechen ». Ces phrases vous sauvent en conversation.",w:[["Ich verstehe nicht.","Je ne comprends pas."],["Noch einmal, bitte.","Encore une fois, s’il vous plaît."],["Langsam, bitte.","Lentement, s’il vous plaît."],["Ich lerne Deutsch.","J’apprends l’allemand."],["Ich kann Deutsch sprechen.","Je peux parler allemand."],["Ich muss arbeiten.","Je dois travailler."],["Ich will studieren.","Je veux étudier."],["Ich habe Hunger.","J’ai faim."],["Ich habe einen Termin.","J’ai un rendez-vous."]]}
-];
-const $=s=>document.querySelector(s),app=$("#app");
-let P={};try{P=JSON.parse(localStorage.getItem("a1")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("a1",JSON.stringify(P))}catch(e){}};
-const M=[["lesson","📖","Leçon"],["listen","🎧","Écouter"],["read","👀","Lire"],["write","✍️","Écrire"],["speak","🗣️","Parler"]],Q=M.slice(1);
-let voice=null;
-function pick(){try{voice=speechSynthesis.getVoices().find(x=>/^de/i.test(x.lang))||null}catch(e){}}
-try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";if(voice)u.voice=voice;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
-const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const nm=s=>s.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-const pc=u=>Q.reduce((s,m)=>s+((P[u]||{})[m[0]]||0),0)/(Q.length*100);
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a3a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Allemand A1-B2 – Mon cours</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%87%A9%F0%9F%87%AA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="goHome" role="button" tabindex="0">
+      <span class="brand-flag">🇩🇪</span>
+      <div>
+        <div class="brand-title">Mon cours d'allemand</div>
+        <div class="brand-sub" id="brandSub">De zéro au Goethe B2</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnMenu" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
 
-function home(){
-  const tot=Math.round(U.reduce((s,_,i)=>s+pc(i),0)/U.length*100);
-  app.innerHTML=`<h1>Deutsch A1</h1><p class="mu">De zéro à A1 : comprendre, écouter, parler, écrire.</p>
-  <div class="card"><b>Progression : ${tot} %</b><div class="bar"><i style="width:${tot}%"></i></div><small class="mu">Chaque unité a 4 exercices. Obtenez 80 % ou plus pour les valider.</small></div>`
-  +U.map((u,i)=>`<button class="card row" onclick="unit(${i})"><span class="em">${u.e}</span><span class="gr"><b>Unité ${i+1} : ${u.t}</b><div class="bar"><i style="width:${Math.round(pc(i)*100)}%"></i></div></span></button>`).join("")
-  +`<p class="mu">Rythme conseillé : 1 h 30 à 2 h par jour, une unité par semaine.</p>`;
-  scrollTo(0,0)}
-function unit(i,m="lesson"){
-  const u=U[i];
-  app.innerHTML=`<button class="back" onclick="home()">← Unités</button><h2>${u.e} ${u.t}</h2><div class="tabs">${M.map(x=>`<button class="${x[0]==m?"on":""}" onclick="unit(${i},'${x[0]}')">${x[1]}<small>${x[2]}</small></button>`).join("")}</div><div id="v"></div>`;
-  if(m=="lesson")lesson(i);else quiz(i,m);scrollTo(0,0)}
-function lesson(i){
-  const u=U[i];
-  $("#v").innerHTML=`<div class="card note">${u.n}</div>`+u.w.map((w,k)=>`<button class="card row" onclick="say(U[${i}].w[${k}][0])"><span class="em">🔊</span><span class="gr"><b>${w[0]}</b><div class="mu">${w[1]}</div></span></button>`).join("")
-  +`<p class="mu">Touchez une ligne pour écouter. Répétez chaque phrase 3 fois à voix haute. Si aucun son : installez la voix allemande dans les réglages de synthèse vocale de votre téléphone.</p>`}
+  <nav class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-inner">
+      <button class="drawer-close" id="btnCloseMenu" aria-label="Fermer">✕</button>
+      <h2 class="drawer-title">Menu</h2>
+      <button class="drawer-link" data-nav="home">🏠 Accueil / Aujourd'hui</button>
+      <button class="drawer-link" data-nav="plan">🗺️ Parcours (A1→B2)</button>
+      <button class="drawer-link" data-nav="lexique">📚 Lexique / Mes mots</button>
+      <button class="drawer-link" data-nav="progress">📊 Ma progression</button>
+      <button class="drawer-link" data-nav="settings">⚙️ Réglages & sauvegarde</button>
+      <div class="drawer-note">
+        <strong>Rythme conseillé</strong><br>1 heure par jour.<br>1 mois = bases A1 solides pour t'exprimer au quotidien.<br>Objectif long terme : Goethe B1 puis B2.
+      </div>
+    </div>
+  </nav>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-let S;
-function quiz(i,m){S={i,m,q:sh(U[i].w).slice(0,8),k:0,ok:0,d:0};ask()}
-function ask(){
-  const{i,m,q,k}=S;if(k>=q.length)return end();
-  const w=q[k],u=U[i];let h=`<div class="mu">Question ${k+1} sur ${q.length}</div><div class="card">`;
-  if(m=="listen"||m=="read"){
-    h+=(m=="listen"?`<p>Écoutez, puis choisissez le sens :</p><button class="sm" onclick="say(S.q[S.k][0])">🔊 Écouter</button>`:`<p>Que veut dire :</p><div class="de">${w[0]}</div><button class="sm" onclick="say(S.q[S.k][0])">🔊 Écouter</button>`)+`</div>`;
-    S.o=sh([w[1],...sh(u.w.filter(x=>x[1]!=w[1])).slice(0,3).map(x=>x[1])]);
-    h+=S.o.map((t,j)=>`<button class="card opt" onclick="pk(${j})">${t}</button>`).join("");
-    $("#v").innerHTML=h;if(m=="listen")setTimeout(()=>say(w[0]),300)}
-  else if(m=="write"){
-    h+=`<p>Écrivez en allemand :</p><div class="de">${w[1]}</div></div><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre réponse"><div class="keys">${["ä","ö","ü","ß"].map(c=>`<button onclick="ins('${c}')">${c}</button>`).join("")}</div><button class="pri" onclick="chk()">Valider</button>`;
-    $("#v").innerHTML=h}
-  else{
-    h+=`<p>Écoutez, puis dites à voix haute :</p><div class="de">${w[0]}</div><div class="mu">${w[1]}</div></div><button class="sm" onclick="say(S.q[S.k][0])">🔊 Écouter le modèle</button><button class="big" onclick="rec()">🎤 Parler</button><div id="heard" class="mu"></div><div id="self"></div>`;
-    $("#v").innerHTML=h}}
-function fb(g,t){if(S.d)return;S.d=1;if(g)S.ok++;
-  $("#v").insertAdjacentHTML("beforeend",`<div class="fb ${g?"good":"bad"}">${g?"✅ Correct !":"❌ Pas tout à fait."} <b>${t}</b></div><button class="pri" onclick="nx()">Suivant</button>`)}
-function nx(){S.k++;S.d=0;ask()}
-function pk(j){if(S.d)return;const w=S.q[S.k];fb(S.o[j]==w[1],w[0]+" = "+w[1]);
-  document.querySelectorAll(".opt").forEach((b,x)=>{if(S.o[x]==w[1])b.classList.add("good");else if(x==j)b.classList.add("bad")});say(w[0])}
-function ins(c){const e=$("#in");e.value+=c;e.focus()}
-function chk(){if(S.d)return;const w=S.q[S.k];fb(nm($("#in").value)==nm(w[0]),w[0]);say(w[0])}
-function selfck(m){$("#self").innerHTML=`<p class="mu">${m} Auto-évaluation :</p><button class="pri" onclick="fb(1,'Bien joué')">Je l’ai bien dit</button><button class="sm" onclick="fb(0,S.q[S.k][0])">À refaire</button>`}
-function rec(){
-  if(S.d)return;const R=window.SpeechRecognition||window.webkitSpeechRecognition,w=S.q[S.k];
-  if(!R)return selfck("Le micro n’est pas pris en charge ici.");
-  try{const r=new R();r.lang="de-DE";r.maxAlternatives=3;
-    r.onresult=e=>{const a=[...e.results[0]].map(x=>x.transcript),t=nm(w[0]).split(" ");let b=0;
-      a.forEach(x=>{const s=nm(x).split(" ");b=Math.max(b,t.filter(y=>s.includes(y)).length/t.length)});
-      $("#heard").textContent="J’ai entendu : "+a[0];fb(b>=.75,w[0])};
-    r.onerror=()=>selfck("Micro indisponible (autorisation refusée ?).");
-    $("#heard").textContent="Je vous écoute…";r.start()}catch(e){selfck("Micro indisponible.")}}
-function end(){
-  const p=Math.round(S.ok/S.q.length*100);P[S.i]=P[S.i]||{};P[S.i][S.m]=Math.max(P[S.i][S.m]||0,p);save();
-  $("#v").innerHTML=`<div class="card"><h2>${p>=80?"🎉 Bravo !":"💪 Continuez"}</h2><p>Score : ${S.ok} sur ${S.q.length} (${p} %)</p><p class="mu">${p>=80?"Exercice validé.":"Il faut 80 % pour valider. Relisez la leçon et réessayez."}</p></div><button class="pri" onclick="quiz(${S.i},'${S.m}')">Recommencer</button><button class="sm" onclick="unit(${S.i},'lesson')">Revoir la leçon</button><button class="sm" onclick="home()">Retour aux unités</button>`}
-home();
-</script></body></html>
+  <main class="app" id="app">
+    <!-- ACCUEIL -->
+    <section class="view" id="view-home">
+      <div class="hero card">
+        <p class="eyebrow">Ton programme personnel • 1 h / jour</p>
+        <h1 id="homeDayTitle">Jour 1 : ta leçon du jour</h1>
+        <p class="hero-lead" id="homeDayLead">On commence de zéro. Aujourd'hui, tu vas déjà dire tes premières phrases en allemand.</p>
+        <div class="hero-actions">
+          <button class="btn primary big" id="btnStartToday">▶ Commencer la leçon</button>
+          <button class="btn secondary" id="btnPlacement">🎯 Test de niveau (A0 ?)</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><div class="stat-num" id="statStreak">0</div><div class="stat-label">jours de suite</div></div>
+          <div class="stat"><div class="stat-num" id="statDone">0</div><div class="stat-label">leçons faites</div></div>
+          <div class="stat"><div class="stat-num" id="statWords">0</div><div class="stat-label">mots à revoir</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Ta progression vers le Goethe</h2>
+          <span class="pill" id="pillLevel">Niveau A1</span>
+        </div>
+        <div class="level-track">
+          <div class="level-node active" data-level="A1"><span>A1</span><small>débutant</small></div>
+          <div class="level-line"></div>
+          <div class="level-node" data-level="A2"><span>A2</span><small>élémentaire</small></div>
+          <div class="level-line"></div>
+          <div class="level-node" data-level="B1"><span>B1</span><small>autonome</small></div>
+          <div class="level-line"></div>
+          <div class="level-node" data-level="B2"><span>B2</span><small>avancé</small></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span id="progressText">0 / 30 jours (A1)</span><span id="progressPct">0%</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        </div>
+        <p class="muted small-note">En 1 mois (30 leçons), tu construis un A1 solide pour t'exprimer dans les situations du quotidien. Le parcours continue ensuite vers A2, B1 et B2 (format Goethe : écouter, lire, écrire, parler).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>La leçon du jour (1 heure)</h2>
+        </div>
+        <ol class="plan-steps">
+          <li><span class="step-min">5 min</span><span>Rappel de la veille</span></li>
+          <li><span class="step-min">10 min</span><span>Vocabulaire + prononciation</span></li>
+          <li><span class="step-min">15 min</span><span>Grammaire expliquée en français</span></li>
+          <li><span class="step-min">10 min</span><span>Écoute et répétition (prof)</span></li>
+          <li><span class="step-min">15 min</span><span>Exercices</span></li>
+          <li><span class="step-min">5 min</span><span>Mini-test noté</span></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Reprendre une leçon</h2>
+        </div>
+        <div class="day-grid" id="dayGrid"></div>
+      </div>
+    </section>
+
+    <!-- LECON -->
+    <section class="view hidden" id="view-lesson">
+      <div class="lesson-top card">
+        <button class="btn ghost" id="btnBackHome">← Accueil</button>
+        <div class="lesson-top-meta">
+          <p class="eyebrow" id="lessonMeta">A1 • Jour 1 / 7</p>
+          <h1 id="lessonTitle">Leçon</h1>
+          <p class="muted" id="lessonGoal"></p>
+        </div>
+        <div class="lesson-progress">
+          <div class="progress-label"><span id="lessonStepLabel">Étape 1/6</span><span id="lessonStepName">Rappel</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="lessonProgressFill" style="width:16%"></div></div>
+        </div>
+      </div>
+
+      <div class="step-tabs" id="stepTabs"></div>
+
+      <div class="card lesson-card" id="lessonContent"></div>
+
+      <div class="lesson-nav">
+        <button class="btn secondary" id="btnPrevStep">← Précédent</button>
+        <button class="btn primary" id="btnNextStep">Suivant →</button>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="view hidden" id="view-plan">
+      <div class="card">
+        <button class="btn ghost" id="btnBackHome2">← Accueil</button>
+        <h1>Parcours vers le Goethe B2</h1>
+        <p class="muted">Programme aligné sur le Goethe-Zertifikat. Tu avances 1 h par jour. Chaque niveau entraîne les 4 épreuves : <strong>Hören</strong> (écoute), <strong>Lesen</strong> (lecture), <strong>Schreiben</strong> (écrit), <strong>Sprechen</strong> (parler).</p>
+      </div>
+      <div class="card">
+        <h2>A1 — Débutant (Jours 1 à 30) <span class="pill pill-green">disponible</span></h2>
+        <p class="muted">Te présenter, saluer, les bases, la vie quotidienne. À la fin : tu gères des situations simples (A1 Goethe).</p>
+        <div id="planA1"></div>
+      </div>
+      <div class="card">
+        <h2>A2 — Élémentaire (Jours 31 à 75) <span class="pill">structure prête</span></h2>
+        <p class="muted">Famille, achats, travail, rendez-vous, passé. Je remplirai ce niveau après ton retour sur A1.</p>
+      </div>
+      <div class="card">
+        <h2>B1 — Autonome (Jours 76 à 135) <span class="pill">structure prête</span></h2>
+        <p class="muted">Opinion, expériences, projets, lettres/emails, vie en Allemagne. Niveau cible de ton examen B1.</p>
+      </div>
+      <div class="card">
+        <h2>B2 — Avancé (Jours 136 à 200) <span class="pill">structure prête</span></h2>
+        <p class="muted">Argumenter, textes complexes, travail/études en Allemagne. Préparation Goethe B2.</p>
+      </div>
+    </section>
+
+    <!-- LEXIQUE -->
+    <section class="view hidden" id="view-lexique">
+      <div class="card">
+        <button class="btn ghost" id="btnBackHome3">← Accueil</button>
+        <h1>Lexique & mes mots</h1>
+        <p class="muted">Les mots des leçons + tes mots sauvegardés. Appuie sur 🔊 pour écouter, ☆ pour sauvegarder.</p>
+        <div class="search-row">
+          <input type="search" id="lexiqueSearch" class="input" placeholder="Chercher un mot (français ou allemand)…" autocomplete="off">
+        </div>
+        <div class="filter-row">
+          <button class="chip active" data-filter="all">Tous</button>
+          <button class="chip" data-filter="saved">Mes mots ☆</button>
+          <button class="chip" data-filter="hard">À revoir</button>
+        </div>
+      </div>
+      <div class="card">
+        <div id="lexiqueList" class="lexique-list"></div>
+      </div>
+    </section>
+
+    <!-- PROGRESSION -->
+    <section class="view hidden" id="view-progress">
+      <div class="card">
+        <button class="btn ghost" id="btnBackHome4">← Accueil</button>
+        <h1>Ma progression</h1>
+        <div class="stats-row big-stats">
+          <div class="stat"><div class="stat-num" id="pStreak">0</div><div class="stat-label">série (jours)</div></div>
+          <div class="stat"><div class="stat-num" id="pDone">0</div><div class="stat-label">leçons terminées</div></div>
+          <div class="stat"><div class="stat-num" id="pScore">0%</div><div class="stat-label">score moyen</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Leçons</h2>
+        <div id="progressList"></div>
+      </div>
+      <div class="card">
+        <h2>Badges</h2>
+        <div id="badgeList" class="badge-grid"></div>
+      </div>
+    </section>
+
+    <!-- REGLAGES -->
+    <section class="view hidden" id="view-settings">
+      <div class="card">
+        <button class="btn ghost" id="btnBackHome5">← Accueil</button>
+        <h1>Réglages & sauvegarde</h1>
+      </div>
+      <div class="card">
+        <h2>Audio (la voix du prof)</h2>
+        <p class="muted">Le site utilise la voix de ton téléphone (gratuite). Pour l'allemand, il faut une voix allemande (de-DE) installée sur ton téléphone.</p>
+        <div class="setting-row">
+          <label for="rateSelect">Vitesse de la voix</label>
+          <select id="rateSelect" class="input">
+            <option value="0.75">Lent (débutant)</option>
+            <option value="0.9" selected>Normal</option>
+            <option value="1">Rapide</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Tester la voix</label>
+          <div class="btn-row">
+            <button class="btn secondary" id="btnTestDe">🔊 Test allemand</button>
+            <button class="btn secondary" id="btnTestFr">🔊 Test français</button>
+          </div>
+        </div>
+        <p class="muted small-note" id="voiceStatus">Voix détectée : vérification…</p>
+      </div>
+      <div class="card">
+        <h2>Ma sauvegarde</h2>
+        <p class="muted">Ta progression est enregistrée sur CE téléphone. Tu peux l'exporter pour la garder en sécurité.</p>
+        <div class="btn-row wrap">
+          <button class="btn secondary" id="btnExport">⬇️ Exporter ma sauvegarde</button>
+          <label class="btn secondary file-label">⬆️ Importer une sauvegarde<input type="file" id="importFile" accept="application/json" hidden></label>
+        </div>
+        <div class="btn-row wrap" style="margin-top:10px">
+          <button class="btn danger" id="btnReset">🗑️ Remettre à zéro</button>
+        </div>
+        <p class="muted small-note" id="saveStatus"></p>
+      </div>
+      <div class="card">
+        <h2>Installer sur ton téléphone</h2>
+        <p class="muted">Pour l'utiliser comme une appli : ouvre ce site dans Chrome, puis menu ⋮ → « Ajouter à l'écran d'accueil ». Après la première ouverture, les leçons fonctionnent aussi hors connexion.</p>
+      </div>
+      <div class="card">
+        <h2>Audio MP3 hors connexion (option)</h2>
+        <p class="muted">L'audio marche déjà avec la voix du téléphone. Si tu veux des fichiers MP3 (même sans voix installée), tu pourras les générer gratuitement avec <code>edge-tts</code> sur un ordinateur. Je t'expliquerai quand tu seras prêt.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>Fait pour t'aider à parler allemand 🇩🇪 • 1 h / jour • Objectif Goethe B1 → B2</p>
+  </footer>
+
+  <script src="data/a1.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
